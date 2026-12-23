@@ -21,7 +21,7 @@ namespace VmfSharp.Models
       var stringBuilder = new StringBuilder();
       
       stringBuilder.Append(indentPadding);
-      stringBuilder.AppendLine(Name);
+      stringBuilder.AppendLine(Checked(Name));
       
       stringBuilder.Append(indentPadding);
       stringBuilder.AppendLine("{");
