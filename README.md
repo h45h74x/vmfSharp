@@ -22,6 +22,7 @@ Typed VMF output with no dependencies. The library knows the VMF text format, no
 ### Format rules
 
 - Numbers use the invariant culture on every system.
+- A `VmfString` or `VmfObject` created with a name only has a `null` `Value` and writes `""`.
 - A name or value with `"` or a line break throws `ArgumentException` when you convert it to text. VMF has no escape for these. Remove or replace them in untrusted text.
 
 ### Limitations
@@ -88,7 +89,7 @@ dotnet build VmfSharp.sln
 dotnet test VmfSharp.sln
 ```
 
-The build reports one nullable warning (CS8618) in `Vmf.cs`. The tests cover number formatting and rejected characters only. There is no CI.
+The tests cover number formatting, empty values and rejected characters only. There is no CI.
 
 ### Layout
 
