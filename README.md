@@ -4,7 +4,7 @@ A small C# library that produces the text of Source engine `.vmf` (Valve Map For
 
 ## Vision
 
-Typed VMF output with no dependencies. The library knows the VMF text format, not your source data or your game. Your project owns the map model. [mc-source](https://github.com/h45h74x/mc-source), the main consumer, converts Minecraft structures this way.
+Typed VMF output with no dependencies. The library knows the VMF text format, not your source data or your game. Your project owns the map model.
 
 ## Capabilities
 
@@ -16,7 +16,7 @@ Typed VMF output with no dependencies. The library knows the VMF text format, no
 ### What it does not do
 
 - It does not read or parse VMF.
-- It has no `Map`, `World`, `Solid`, `Side` or `Entity` models. See [McSource.Models.Vmf](https://github.com/h45h74x/mc-source/tree/master/McSource.Models.Vmf) for an implementation.
+- It has no `Map`, `World`, `Solid`, `Side` or `Entity` models.
 - It does not write files, assign ids or check geometry.
 
 ### Format rules
@@ -127,8 +127,12 @@ namespace VmfSharp.Models.Property
 - Keep the target `netstandard2.1` and add no dependencies.
 - Keep nullable reference types enabled.
 - Name property types `Vmf<Type>`.
-- Keep Minecraft-specific and game-specific code in the consumer.
+- Keep game-specific code out of the library.
 
 ## License
 
 [MIT](LICENSE)
+
+## Related projects
+
+- [mc-source](https://github.com/h45h74x/mc-source) converts Minecraft builds to Source maps. Its [McSource.Models.Vmf](https://github.com/h45h74x/mc-source/tree/master/McSource.Models.Vmf) folder is a real-world example of a map model on top of this library.
