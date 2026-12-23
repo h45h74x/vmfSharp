@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
 using VmfSharp.Interfaces;
@@ -18,7 +19,8 @@ namespace VmfSharp.Models
     }
 
     // Every constructor sets a collection, so callers can use it without a null check
-    public new ICollection<IVmf> Value
+    [NotNull]
+    public override ICollection<IVmf> Value
     {
       get => base.Value ?? throw new InvalidOperationException($"VMF class {Name} has no properties collection");
       set => base.Value = value;

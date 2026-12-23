@@ -56,6 +56,7 @@ public class SerializationTests
     Assert.Equal("\"k\" \"\"", new VmfString("k").ToString());
     Assert.Equal("\"k\" \"\"", new VmfObject("k").ToString());
     Assert.Empty(new VmfClass("solid").Value);
+    Assert.NotNull(typeof(VmfClass).GetProperty("Value"));
   }
 
   private class NullValue : Vmf<int>

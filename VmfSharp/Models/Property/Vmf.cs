@@ -10,7 +10,7 @@ namespace VmfSharp.Models.Property
     public string Name { get; }
     // null when only the name was given and TValue is a reference type; written as ""
     [MaybeNull]
-    public TValue Value { get; set; }
+    public virtual TValue Value { get; set; }
 
     public Vmf(string name) => Name = name;
     public Vmf(string name, TValue value) : this(name) => Value = value;
