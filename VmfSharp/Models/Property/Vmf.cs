@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using VmfSharp.Interfaces;
 
@@ -7,6 +8,8 @@ namespace VmfSharp.Models.Property
   public class Vmf<TValue> : IVmf
   {
     public string Name { get; }
+    // null when only the name was given and TValue is a reference type; written as ""
+    [MaybeNull]
     public TValue Value { get; set; }
 
     public Vmf(string name) => Name = name;

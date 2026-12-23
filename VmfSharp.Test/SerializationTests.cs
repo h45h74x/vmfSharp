@@ -49,6 +49,15 @@ public class SerializationTests
     Assert.StartsWith(Environment.NewLine + "{", new VmfClass(null!).ToString());
   }
 
+  [Fact]
+  public void NameOnlyPropertiesHaveNoValue()
+  {
+    Assert.Null(new VmfString("k").Value);
+    Assert.Equal("\"k\" \"\"", new VmfString("k").ToString());
+    Assert.Equal("\"k\" \"\"", new VmfObject("k").ToString());
+    Assert.Empty(new VmfClass("solid").Value);
+  }
+
   private class NullValue : Vmf<int>
   {
     public NullValue(string name) : base(name)

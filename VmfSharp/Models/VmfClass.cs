@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using VmfSharp.Interfaces;
@@ -14,6 +15,13 @@ namespace VmfSharp.Models
 
     public VmfClass(string name, IEnumerable<IVmf> properties) : base(name, new List<IVmf>(properties))
     {
+    }
+
+    // Every constructor sets a collection, so callers can use it without a null check
+    public new ICollection<IVmf> Value
+    {
+      get => base.Value ?? throw new InvalidOperationException($"VMF class {Name} has no properties collection");
+      set => base.Value = value;
     }
 
     public override string ToString(string indentPadding)
