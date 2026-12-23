@@ -1,4 +1,6 @@
-﻿namespace VmfSharp.Models.Structs
+﻿using System;
+
+namespace VmfSharp.Models.Structs
 {
   /// <summary>
   /// <para>Represents a point in a X(east-west) Y(north-south) Z(top-bottom) coordinate system</para>
@@ -43,7 +45,7 @@
 
     public override string ToString()
     {
-      return $"{X} {Y} {Z}";
+      return FormattableString.Invariant($"{X} {Y} {Z}");
     }
   }
 }
